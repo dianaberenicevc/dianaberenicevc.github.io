@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portafolio de Diana Berenice Velázquez Caldera: UX writing, diseño de conversación, contenido y servicios editoriales.">
+<title>Diana Berenice Velázquez Caldera</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400&display=swap">
+<style>
+/* Layout: una línea vertical continua; cada sección es un nodo sobre ella y el contenido corre a su derecha. */
+:root {
+  --bg: #ececec;
+  --ink: #1c1c1c;
+  --mute: #62646a;
+  --hair: #8c8d90;
+  --rule: #cdcdcf;
+  --accent: #e8590c;
+  --accent-ink: #1c1c1c;
+  --pill-bg: #2a2a2a;
+  --pill-fg: #f1f1f1;
+  --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+  --rail: clamp(44px, 9vw, 140px);
+  --offset: calc(var(--rail) + clamp(20px, 4vw, 48px));
+  --cnum: 5.5rem;
+  --indent: 5.5rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212; --ink: #e9e9e9; --mute: #9b9da3; --hair: #5b5c60; --rule: #2e2e30;
+    --accent: #ff8a3d; --pill-bg: #e9e9e9; --pill-fg: #121212; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121212; --ink: #e9e9e9; --mute: #9b9da3; --hair: #5b5c60; --rule: #2e2e30;
+  --accent: #ff8a3d; --pill-bg: #e9e9e9; --pill-fg: #121212; color-scheme: dark;
+}
+@media (max-width: 640px) {
+  :root { --cnum: 4.2rem; --indent: 0px; }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.page { position: relative; padding-left: var(--gl); padding-right: var(--gr); overflow-x: clip; }
+.page::before {
+  content: ""; position: absolute; top: 0; bottom: 0;
+  left: calc(var(--gl) + var(--rail)); width: 1px; background: var(--accent);
+}
+
+/* Encabezado con línea horizontal y píldora 00 */
+.top { position: relative; height: 150px; }
+.top::after {
+  content: ""; position: absolute; bottom: 0; height: 1px; background: var(--accent);
+  left: calc(-1 * var(--gl)); right: calc(-1 * var(--gr));
+}
+.vlabel {
+  position: absolute; top: 22px; left: calc(var(--rail) - 30px);
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-size: 12px; font-weight: 300; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap;
+}
+.pill {
+  position: absolute; z-index: 2; bottom: -14px; left: calc(var(--rail) - 25px);
+  width: 50px; height: 28px; border-radius: 999px;
+  background: var(--pill-bg); color: var(--pill-fg);
+  display: grid; place-items: center; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+}
+
+/* Nodos */
+.dot {
+  position: absolute; z-index: 1; left: calc(var(--rail) - 4.5px);
+  width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  transition: transform 0.25s ease;
+}
+.on > .dot, li.on .dot { transform: scale(1.7); }
+
+.hero { padding-block: 88px 64px; padding-left: var(--offset); min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); margin: 0 0 20px; }
+h1 {
+  margin: 0 0 28px; font-weight: 300; letter-spacing: -0.025em; line-height: 1.04;
+  font-size: clamp(2.25rem, 1.2rem + 5.4vw, 4.75rem); text-wrap: balance; overflow-wrap: anywhere;
+}
+.lead { font-size: 1.125rem; max-width: 52ch; margin: 0; }
+
+/* Índice, como la lista de pasos */
+.index { list-style: none; margin: 0; padding: 0 0 56px; }
+.index li { position: relative; }
+.index li .dot { top: 50%; margin-top: -4.5px; }
+.index a {
+  display: flex; align-items: baseline; gap: 0; text-decoration: none;
+  padding: 18px 0 18px var(--offset);
+}
+.num { font-family: var(--font-mono); font-size: 13px; color: var(--mute); flex: 0 0 var(--cnum); white-space: nowrap; }
+.index .t { font-size: 1.0625rem; font-weight: 700; }
+.index a:hover .t { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Secciones */
+.sec { position: relative; padding-top: 64px; padding-bottom: 24px; }
+.sec-head { position: relative; display: flex; align-items: baseline; padding-left: var(--offset); }
+.sec-head .dot { top: 0.78em; }
+.sec-head h2 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.sec-body { padding-left: calc(var(--offset) + var(--indent)); padding-top: 28px; min-width: 0; }
+.sec-body p { margin: 0 0 1em; max-width: 62ch; }
+
+.facts { margin: 32px 0 0; display: grid; gap: 0; max-width: 62ch; }
+.facts div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); flex-wrap: wrap; }
+.facts dt { flex: 0 0 8rem; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); padding-top: 3px; }
+.facts dd { margin: 0; flex: 1 1 12rem; min-width: 0; }
+
+/* Proyectos */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 1000px; }
+@media (min-width: 721px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card:first-child { grid-column: 1 / -1; }
+}
+#s2 .sec-body { padding-left: var(--offset); }
+.card { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--rule); min-width: 0; transition: border-color 0.2s ease; }
+.card:hover { border-color: var(--hair); }
+.card .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card .kind, .card .yr { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+.card .kind { letter-spacing: 0.08em; text-transform: uppercase; }
+.card .yr { white-space: nowrap; }
+.card h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.card p { margin: 0; }
+.card .inc[open] summary::before { content: "\2013 "; }
+.card .inc-t { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.card .inc ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.card .inc li { position: relative; padding: 6px 0 6px 22px; font-size: 0.9375rem; }
+.card .inc li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 10px; height: 1px; background: var(--accent); }
+.card .files { margin-top: auto; padding-top: 6px; }
+
+
+.files { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; font-size: 14px; }
+.files span { flex: 1 1 100%; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); }
+.files a { text-decoration: underline; }
+
+/* Servicios y proceso */
+.rows { list-style: none; margin: 0; padding: 0; max-width: 62ch; }
+.rows li { display: flex; gap: 20px; padding: 18px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.rows li:last-child { border-bottom: 1px solid var(--rule); }
+.rows .k { flex: 0 0 9.5rem; font-weight: 700; }
+.rows .d { flex: 1 1 14rem; min-width: 0; color: var(--mute); }
+.rows .n { flex: 0 0 4.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--mute); text-transform: uppercase; letter-spacing: 0.08em; }
+.rows .n + .k { flex-basis: 6.5rem; }
+@media (max-width: 640px) {
+  .rows li { flex-wrap: wrap; gap: 4px 16px; }
+  .rows .k { flex: 1 1 100%; }
+  .rows .n + .k { flex: 1 1 calc(100% - 5rem); }
+  .rows .n + .k + .d { flex-basis: 100%; }
+  .facts dt { flex-basis: 100%; }
+}
+
+/* Contacto */
+.mail { font-size: clamp(1.25rem, 0.6rem + 3.2vw, 2rem); font-weight: 300; letter-spacing: -0.01em; overflow-wrap: anywhere; margin: 0 0 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  font: inherit; font-size: 14px; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--hair); border-radius: 999px; padding: 8px 18px; text-decoration: none;
+}
+.btn { border-color: var(--accent); }
+.btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.fill { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 500; }
+.btn.fill:hover { filter: brightness(1.08); }
+
+.foot { padding: 72px 0 48px var(--offset); font-family: var(--font-mono); font-size: 12px; color: var(--mute); letter-spacing: 0.06em; }
+</style>
+
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <span class="pill">00</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Portafolio</p>
+    <h1>Diana Berenice Velázquez Caldera</h1>
+    <p class="lead">Soy lingüista de profesión. Me interesa cualquier ámbito que tenga que ver con el lenguaje y la comunicación. Me gusta diseñar textos claros, concisos y con intención.</p>
+  </section>
+
+  <ol class="index" aria-label="Secciones">
+    <li data-for="s1"><span class="dot"></span><a href="#s1"><span class="num">01 / 04</span><span class="t">Perfil</span></a></li>
+    <li data-for="s2"><span class="dot"></span><a href="#s2"><span class="num">02 / 04</span><span class="t">Proyectos</span></a></li>
+    <li data-for="s3"><span class="dot"></span><a href="#s3"><span class="num">03 / 04</span><span class="t">Servicios</span></a></li>
+    <li data-for="s5"><span class="dot"></span><a href="#s5"><span class="num">04 / 04</span><span class="t">Contacto</span></a></li>
+  </ol>
+
+  <section class="sec" id="s1">
+    <div class="sec-head"><span class="dot"></span><span class="num">01 / 04</span><h2>Perfil</h2></div>
+    <div class="sec-body">
+      <p>Me gusta construir redes con textos que comuniquen de forma clara y concisa. Pienso primero en la persona que va a usar el producto, con el objetivo de que su experiencia sea lo más transparente y de fácil acceso.</p>      <dl class="facts">
+        <div><dt>Formación</dt><dd>Lingüística, Escuela Nacional de Antropología e Historia</dd></div>
+        <div><dt>Idioma</dt><dd>Español</dd></div>
+        <div><dt>Áreas</dt><dd>UX writing, diseño de conversación, contenido, copywriting y servicios editoriales</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="sec-head"><span class="dot"></span><span class="num">02 / 04</span><h2>Proyectos</h2></div>
+    <div class="sec-body">
+      <div class="grid">
+
+        <article class="card">
+          <div class="meta"><span class="kind">Propuesta de UX y contenido</span><span class="yr">2025</span></div>
+          <h3>Programa de lealtad, Mercado Libre</h3>
+          <p>Propuesta para el programa de lealtad de Mercado Libre. Quienes acumulan más de $10,000 MXN en compras durante 12 meses reciben envíos gratis en compras mayores a $500 y atención por teléfono y chat. El caso cubre la bienvenida, la explicación de beneficios y qué hacer cuando el sistema cobra un envío que no corresponde.</p>
+          <div class="inc"><p class="inc-t">Qué incluye</p>
+            <ul>
+              <li>Persona usuaria y mapa de empatía</li>
+              <li>Estrategia de comunicación en correo, notificaciones de la app y sitio web</li>
+              <li>Correo de bienvenida y correo de aviso de error con reembolso</li>
+              <li>Preguntas frecuentes sobre condiciones, vigencia y renovación</li>
+              <li>Wireframes de web y app con un apartado de Membresías en Mi cuenta</li>
+              <li>Plan de pruebas de usabilidad</li>
+              <li>Guía de estilo para el mailing: claro, breve, tono amigable pero formal y una llamada a la acción por mensaje</li>
+            </ul>
+          </div>
+          <p class="files"><span>Archivos</span><a href="https://drive.google.com/file/d/13t7yGIsSv9ZTgBurtb02fce9NEEoV9VK/view?usp=drivesdk" target="_blank" rel="noopener">Presentación del caso (PPTX) ↗</a></p>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="kind">Diseño de conversación</span><span class="yr">2023</span></div>
+          <h3>Ally, chatbot de acompañamiento, Women First Digital</h3>
+          <p>Propuesta de MVP de un chatbot para hispanohablantes en Estados Unidos. Ally explica en un tono cercano el aborto con pastillas, avisa desde el primer mensaje que la sesión es privada y ofrece hablar con una consejera en cualquier punto de la conversación.</p>
+          <div class="inc"><p class="inc-t">Qué incluye</p>
+            <ul>
+              <li>Análisis del sitio de la organización y de sus chatbots existentes</li>
+              <li>Diagrama de flujo con las entities a cubrir</li>
+              <li>Guion por temas: seguridad, medicamentos, contraindicaciones (DIU, lactancia, VIH, anemia) y contacto con una consejera</li>
+              <li>Selección de idioma al inicio: inglés, español y francés</li>
+              <li>Implementación en Landbot y pruebas en WhatsApp</li>
+            </ul>
+          </div>
+          <p class="files"><span>Archivos</span>
+            <a href="https://drive.google.com/file/d/1HH7yuNYvl6V_IN-qY1UJ77u9CO21bXUv/view?usp=drivesdk" target="_blank" rel="noopener">Brief del proyecto ↗</a>
+            <a href="https://www.canva.com/design/DAFvDMBVCgQ/PF5D8CyxbjPsbuDg8aXqwg/view#1" target="_blank" rel="noopener">Propuesta de MVP ↗</a>
+            <a href="https://drive.google.com/file/d/1evHKWIyDvDBcJdejTbf9y6iXQGCvPVEA/view?usp=drivesdk" target="_blank" rel="noopener">Diagrama de flujo de Ally ↗</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="kind">Research, wireframe y prototipo</span><span class="yr">2023</span></div>
+          <h3>Landing page de Clip Pro Pay</h3>
+          <p>Actualización de la landing page de la terminal portátil Clip Pro Pay y del servicio Clip Advance. La página presenta la cobertura de la terminal, los métodos de pago aceptados, entre ellos Apple Pay y Google Pay, una comparativa con otros dispositivos Clip y preguntas frecuentes.</p>
+          <div class="inc"><p class="inc-t">Qué incluye</p>
+            <ul>
+              <li>Research de la landing page existente</li>
+              <li>Wireframe de la actualización</li>
+              <li>Prototipo con comparativa de dispositivos, preguntas frecuentes y promoción vigente</li>
+            </ul>
+          </div>
+          <p class="files"><span>Archivos</span>
+            <a href="https://www.canva.com/design/DAFvIX0AtVo/vOtemnpvF0noAI5BJUs4gg/view" target="_blank" rel="noopener">Presentación del proyecto ↗</a>
+            <a href="https://drive.google.com/file/d/1Gk5jwEj9r_-n06pSXVsKp3Ppn953a9yB/view?usp=drivesdk" target="_blank" rel="noopener">Research ↗</a>
+            <a href="https://drive.google.com/file/d/1ohLXiDXyhRimOWyVDyT2ixkyCMUd2EJ8/view?usp=drivesdk" target="_blank" rel="noopener">Wireframe ↗</a>
+            <a href="https://drive.google.com/file/d/1BZe29mCSDb_0m5TbMT2L66xmW0-w-8Du/view?usp=drivesdk" target="_blank" rel="noopener">Prototipo ↗</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="kind">Wireframe y prototipo web</span><span class="yr">2023</span></div>
+          <h3>Sitio web para un cinefotógrafo</h3>
+          <p>Diseño de una página web de portafolio para cinefotógrafo. Los wireframes los realicé en Whimsical y el prototipo en Figma. Para este proyecto era importante la interacción con el contenido multimedia.</p>
+          <div class="inc"><p class="inc-t">Qué incluye</p>
+            <ul>
+              <li>Wireframes en Whimsical</li>
+              <li>Prototipo en Figma</li>
+              <li>Diseño de la interacción con el contenido multimedia</li>
+              <li>Presentación del proyecto en Canva</li>
+            </ul>
+          </div>
+          <p class="files"><span>Archivos</span>
+            <a href="https://portfolio-ux-design.my.canva.site/photographer-web-page" target="_blank" rel="noopener">Presentación en Canva ↗</a>
+            <a href="https://drive.google.com/file/d/1zECzBrfeh3ejwnjtKeV1gbDEd-_CDyrG/view?usp=drivesdk" target="_blank" rel="noopener">Diseño UX de la página (PDF) ↗</a>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="meta"><span class="kind">Contenido</span><span class="yr">Divulgación</span></div>
+          <h3>Proyecto de divulgación, Laboratorio de lingüística de la ENAH</h3>
+          <p>Material de divulgación para el Laboratorio de lingüística de la Escuela Nacional de Antropología e Historia.</p>
+          <div class="inc"><p class="inc-t">Qué incluye</p>
+            <ul>
+              <li>Sitio web de divulgación del laboratorio, presentado en Canva</li>
+            </ul>
+          </div>
+          <p class="files"><span>Archivos</span><a href="https://www.canva.com/design/DAFvMkJnzrk/PEr9gAw3KPneS1pAQwf-jg/view?website#2:laboratorio-de-ling-stica-de-la-escuela-nacional-de-antropolog-a-e-historia" target="_blank" rel="noopener">Proyecto de divulgación ↗</a></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="sec-head"><span class="dot"></span><span class="num">03 / 04</span><h2>Servicios</h2></div>
+    <div class="sec-body">
+      <ul class="rows">
+        <li><span class="k">UX writing</span><span class="d">Textos de interfaz, correos, notificaciones y preguntas frecuentes que dicen qué pasó y qué sigue.</span></li>
+        <li><span class="k">Diseño de conversación</span><span class="d">Flujos, entities y guiones para chatbots, probados en el canal donde se van a usar.</span></li>
+        <li><span class="k">Contenido y copywriting</span><span class="d">Textos para landing pages y campañas, con un tono definido en una guía de estilo.</span></li>
+        <li><span class="k">Divulgación lingüística</span><span class="d">Conocimiento académico explicado a lectores que no son especialistas.</span></li>
+        <li><span class="k">Servicios editoriales</span><span class="d">Corrección de estilo, revisión de textos y coordinación de proyectos editoriales.</span></li>
+      </ul>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn fill" id="editorial-link" href="#" target="_blank" rel="noopener">Ver servicios editoriales ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="sec-head"><span class="dot"></span><span class="num">04 / 04</span><h2>Contacto</h2></div>
+    <div class="sec-body">
+      <p>Si tienes un proyecto en mente, cuéntame.</p>
+      <p class="mail" id="mail">dianaberenicevc@gmail.com</p>
+      <div class="actions">
+        <button class="btn fill" id="copy" type="button">Copiar correo</button>
+        <a class="btn" href="mailto:dianaberenicevc@gmail.com">Escribir</a>
+      </div>
+      <p id="copied" aria-live="polite" style="margin-top:14px;font-size:14px;color:var(--mute);min-height:1.5em"></p>
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 Diana Berenice Velázquez Caldera</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var out = document.getElementById('copied');
+  var mail = document.getElementById('mail');
+  function selectMail() {
+    try {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    } catch (e) {}
+  }
+  btn.addEventListener('click', function () {
+    var text = mail.textContent.trim();
+    var done = function () { out.textContent = 'Correo copiado.'; };
+    var fail = function () { selectMail(); out.textContent = 'Seleccionado. Cópialo con Ctrl+C o Cmd+C.'; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fail);
+    } catch (e) { fail(); }
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+  var items = {};
+  document.querySelectorAll('.index li').forEach(function (li) { items[li.getAttribute('data-for')] = li; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var head = en.target.querySelector('.sec-head');
+      var li = items[en.target.id];
+      if (head) head.classList.toggle('on', en.isIntersecting);
+      if (li) li.classList.toggle('on', en.isIntersecting);
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('.sec').forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
